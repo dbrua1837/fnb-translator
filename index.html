@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>F&B 번역기 미리보기</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      background: #fafafa;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    h1 {
+      font-size: 22px;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 12px;
+      width: 100%;
+      font-size: 16px;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .flavor {
+      display: inline-block;
+      margin-right: 8px;
+      margin-top: 6px;
+      padding: 6px 10px;
+      background: #f0f0f0;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🍽️ F&B 번역기 (로컬 테스트)</h1>
+  <p>메뉴 이름을 입력해보세요. (예: 시그니처 라떼)</p>
+
+  <input id="menuInput" placeholder="메뉴 이름 입력" />
+  <button onclick="translateMenu()">번역하기</button>
+
+  <div id="result"></div>
+
+  <script>
+    let flavors = [];
+
+    fetch("flavor_dictionary_v1.json")
+      .then(res => res.json())
+      .then(data => {
+        flavors = data.flavors;
+      });
+
+    function translateMenu() {
+      const menu = document.getElementById("menuInput").value;
+      if (!menu) return;
+
+      const selected = flavors.sort(() => 0.5 - Math.random()).slice(0, 3);
+
+      const resultHTML = `
+        <div class="card">
+          <strong>한 줄 정의</strong>
+          <p>${menu}를 쉽게 즐길 수 있게 만든 메뉴</p>
+
+          <strong>핵심 맛</strong><br/>
+          ${selected.map(f => `<span class="flavor">${f.icon} ${f.label}</span>`).join("")}
+
+          <p><strong>경험 비유</strong><br/>
+          ${selected[0].examples[0]} 먹고 한 모금 마신 느낌</p>
+
+          <p><strong>추천 대상</strong><br/>
+          메뉴 이름만 보고 감이 안 오는 사람</p>
+        </div>
+      `;
+
+      document.getElementById("result").innerHTML = resultHTML;
+    }
+  </script>
+</body>
+</html>

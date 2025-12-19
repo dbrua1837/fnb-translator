@@ -1,0 +1,225 @@
+{
+  "version": "1.0",
+  "description": "F&B 번역기를 위한 기본 플레이버 사전 (일상 언어 기준)",
+  "rules": {
+    "max_flavors_per_item": 3,
+    "use_everyday_language": true,
+    "no_professional_terms": true
+  },
+  "flavors": [
+    {
+      "id": "sweet",
+      "label": "달콤한",
+      "icon": "🍬",
+      "description": "설탕이나 꿀처럼 바로 느껴지는 단맛",
+      "examples": [
+        "시럽",
+        "사탕",
+        "꿀"
+      ]
+    },
+    {
+      "id": "caramel",
+      "label": "캐러멜 같은",
+      "icon": "🍯",
+      "description": "설탕을 녹였을 때 나는 깊은 단맛",
+      "examples": [
+        "캐러멜 소스",
+        "달고나"
+      ]
+    },
+    {
+      "id": "nutty",
+      "label": "견과 같은",
+      "icon": "🥜",
+      "description": "땅콩이나 아몬드처럼 고소한 맛",
+      "examples": [
+        "땅콩버터",
+        "아몬드"
+      ]
+    },
+    {
+      "id": "buttery",
+      "label": "버터 같은",
+      "icon": "🧈",
+      "description": "버터를 바른 빵처럼 부드럽고 고소함",
+      "examples": [
+        "버터 토스트"
+      ]
+    },
+    {
+      "id": "chocolate",
+      "label": "초콜릿 같은",
+      "icon": "🍫",
+      "description": "카카오 느낌의 달콤쌉쌀한 맛",
+      "examples": [
+        "초콜릿 바",
+        "코코아"
+      ]
+    },
+    {
+      "id": "bitter",
+      "label": "쌉쌀한",
+      "icon": "☕",
+      "description": "단맛보다 쓴맛이 먼저 느껴지는 느낌",
+      "examples": [
+        "블랙커피",
+        "다크초콜릿"
+      ]
+    },
+    {
+      "id": "fruity",
+      "label": "과일 같은",
+      "icon": "🍎",
+      "description": "과일을 먹을 때 느껴지는 상큼함",
+      "examples": [
+        "사과",
+        "베리류"
+      ]
+    },
+    {
+      "id": "citrus",
+      "label": "레몬 같은",
+      "icon": "🍋",
+      "description": "레몬이나 귤처럼 톡 쏘는 상큼함",
+      "examples": [
+        "레몬캔디",
+        "오렌지"
+      ]
+    },
+    {
+      "id": "fresh",
+      "label": "상큼한",
+      "icon": "🌿",
+      "description": "입 안이 가볍고 산뜻해지는 느낌",
+      "examples": [
+        "과일차",
+        "에이드"
+      ]
+    },
+    {
+      "id": "creamy",
+      "label": "크리미한",
+      "icon": "🥛",
+      "description": "우유나 크림처럼 부드럽고 진한 느낌",
+      "examples": [
+        "우유",
+        "생크림"
+      ]
+    },
+    {
+      "id": "smooth",
+      "label": "부드러운",
+      "icon": "🫧",
+      "description": "거슬림 없이 입 안에서 잘 넘어가는 느낌",
+      "examples": [
+        "라떼",
+        "푸딩"
+      ]
+    },
+    {
+      "id": "rich",
+      "label": "묵직한",
+      "icon": "🪵",
+      "description": "맛이 진하고 입 안에 오래 남는 느낌",
+      "examples": [
+        "진한 초코케이크"
+      ]
+    },
+    {
+      "id": "floral",
+      "label": "꽃 향 같은",
+      "icon": "🌸",
+      "description": "꽃에서 나는 은은한 향 느낌",
+      "examples": [
+        "라벤더",
+        "장미"
+      ]
+    },
+    {
+      "id": "herbal",
+      "label": "허브 같은",
+      "icon": "🌿",
+      "description": "민트나 허브차처럼 깔끔한 향",
+      "examples": [
+        "민트",
+        "허브차"
+      ]
+    },
+    {
+      "id": "clean",
+      "label": "깔끔한",
+      "icon": "🧊",
+      "description": "맛이 복잡하지 않고 뒤가 깨끗한 느낌",
+      "examples": [
+        "아이스 아메리카노"
+      ]
+    },
+    {
+      "id": "cool",
+      "label": "시원한 느낌",
+      "icon": "❄️",
+      "description": "차갑고 청량하게 느껴지는 인상",
+      "examples": [
+        "아이스 음료"
+      ]
+    },
+    {
+      "id": "warm",
+      "label": "따뜻한 느낌",
+      "icon": "🔥",
+      "description": "포근하고 온기가 느껴지는 인상",
+      "examples": [
+        "핫 초코"
+      ]
+    },
+    {
+      "id": "spicy",
+      "label": "스파이시한",
+      "icon": "🌶️",
+      "description": "입 안에 살짝 자극을 주는 매콤함",
+      "examples": [
+        "시나몬",
+        "향신료"
+      ]
+    },
+    {
+      "id": "vanilla",
+      "label": "바닐라 같은",
+      "icon": "🍦",
+      "description": "바닐라 아이스크림 같은 부드러운 단향",
+      "examples": [
+        "바닐라 아이스크림"
+      ]
+    },
+    {
+      "id": "milky",
+      "label": "우유 같은",
+      "icon": "🥛",
+      "description": "우유를 마실 때의 담백함",
+      "examples": [
+        "우유",
+        "밀크티"
+      ]
+    },
+    {
+      "id": "dessert_like",
+      "label": "디저트 같은",
+      "icon": "🍰",
+      "description": "케이크나 쿠키를 먹는 듯한 느낌",
+      "examples": [
+        "케이크",
+        "쿠키"
+      ]
+    },
+    {
+      "id": "aftertaste",
+      "label": "입에 남는 여운",
+      "icon": "👅",
+      "description": "삼킨 뒤에도 맛이 계속 남는 느낌",
+      "examples": [
+        "다크초콜릿"
+      ]
+    }
+  ]
+}
