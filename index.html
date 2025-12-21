@@ -6,39 +6,69 @@
 <title>F&B Visual Translator</title>
 
 <style>
+* { box-sizing: border-box; }
+
 html, body {
   margin: 0;
   padding: 0;
   height: 100%;
   font-family: -apple-system, BlinkMacSystemFont, sans-serif;
   background: #fff;
-  overflow: hidden;
 }
 
-/* 중앙 카메라 */
-#cameraBtn {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  background: #111;
-  color: #fff;
-  font-size: 42px;
+/* 헤더 */
+header {
+  height: 52px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 24px rgba(0,0,0,0.25);
-  cursor: pointer;
+  font-weight: 600;
+  border-bottom: 1px solid #eee;
 }
 
-/* 사진 영역 */
+/* 메인 영역 */
+main {
+  height: calc(100% - 52px);
+  display: flex;
+  flex-direction: column;
+}
+
+/* 카메라 가이드 영역 */
+#guide {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+}
+
+#guideBox {
+  width: 220px;
+  height: 160px;
+  border: 2px dashed #ccc;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;
+  margin-bottom: 14px;
+}
+
+/* 하단 카드 */
+#hintCard {
+  padding: 14px 16px;
+  border-top: 1px solid #eee;
+  font-size: 14px;
+  color: #333;
+}
+
+/* 사진 화면 */
 #photoWrap {
   position: fixed;
   inset: 0;
   display: none;
+  background: #000;
 }
 
 #photoWrap img {
@@ -47,65 +77,40 @@ html, body {
   object-fit: contain;
 }
 
-/* 번역 대상 표시 */
-.marker {
-  position: absolute;
-  top: 30%;
-  left: 20%;
-  padding: 6px 10px;
-  border: 1.5px solid #fff;
-  border-radius: 6px;
-  color: #fff;
-  font-size: 14px;
-  background: rgba(0,0,0,0.35);
-}
-
-/* 하단 카드 */
-#card {
+/* 번역 카드 */
+#resultCard {
   position: fixed;
   bottom: 0;
   width: 100%;
   background: #fff;
   border-radius: 16px 16px 0 0;
-  padding: 16px 18px;
-  box-shadow: 0 -6px 20px rgba(0,0,0,0.15);
+  padding: 16px;
+  box-shadow: 0 -6px 18px rgba(0,0,0,0.2);
   display: none;
 }
 
-#card h3 {
-  margin: 0 0 6px;
-  font-size: 16px;
-}
-
-#card p {
-  margin: 0;
-  font-size: 14px;
-  color: #444;
-}
-
-/* 우측 하단 카메라 */
-#cameraSmall {
+/* 카메라 버튼 */
+#cameraBtn {
   position: fixed;
   bottom: 18px;
-  right: 18px;
-  width: 60px;
-  height: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 68px;
+  height: 68px;
   border-radius: 50%;
   background: #111;
   color: #fff;
-  font-size: 26px;
-  display: none;
+  font-size: 30px;
+  display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 18px rgba(0,0,0,0.25);
-  cursor: pointer;
 }
 
 /* 바텀 시트 */
 #overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.35);
+  background: rgba(0,0,0,0.4);
   display: none;
 }
 
@@ -113,51 +118,53 @@ html, body {
   position: absolute;
   bottom: 0;
   width: 100%;
-  background: rgba(255,255,255,0.95);
+  background: #fff;
   border-radius: 18px 18px 0 0;
   padding: 20px;
 }
 
 .option {
-  display: flex;
-  align-items: center;
   font-size: 18px;
   padding: 14px 0;
 }
 
-.option span {
-  font-size: 26px;
-  margin-right: 12px;
-}
-
-input[type=file] { display:none; }
+input { display:none; }
 </style>
 </head>
 
 <body>
 
-<div id="cameraBtn">📷</div>
+<header>F&B Visual Translator</header>
+
+<main id="home">
+  <div id="guide">
+    <div id="guideBox">📷</div>
+    <div>메뉴판을 찍어주세요</div>
+  </div>
+  <div id="hintCard">
+    사진을 찍으면 메뉴 이름을 자동으로 인식하고 설명을 보여줍니다
+  </div>
+</main>
 
 <div id="photoWrap">
   <img id="photo">
-  <div class="marker">Signature Latte</div>
 </div>
 
-<div id="card">
-  <h3>Signature Latte</h3>
-  <p>우유 베이스에 로스티한 에스프레소. 고소하고 부드러운 플레이버.</p>
+<div id="resultCard">
+  <strong>Signature Latte</strong><br>
+  고소한 에스프레소와 우유 베이스의 클래식한 시그니처 메뉴
 </div>
 
-<div id="cameraSmall">📷</div>
+<div id="cameraBtn">📷</div>
 
 <div id="overlay">
   <div id="sheet">
     <label class="option">
-      <span>📷</span>카메라로 찍기
+      📷 카메라로 찍기
       <input id="cam" type="file" accept="image/*" capture="environment">
     </label>
     <label class="option">
-      <span>🖼</span>사진에서 선택
+      🖼 사진에서 선택
       <input id="up" type="file" accept="image/*">
     </label>
   </div>
@@ -165,24 +172,22 @@ input[type=file] { display:none; }
 
 <script>
 const cameraBtn = document.getElementById('cameraBtn');
-const cameraSmall = document.getElementById('cameraSmall');
 const overlay = document.getElementById('overlay');
 const photoWrap = document.getElementById('photoWrap');
 const photo = document.getElementById('photo');
-const card = document.getElementById('card');
+const resultCard = document.getElementById('resultCard');
+const home = document.getElementById('home');
 
-cameraBtn.onclick = cameraSmall.onclick = () => overlay.style.display = 'block';
+cameraBtn.onclick = () => overlay.style.display = 'block';
+overlay.onclick = e => { if(e.target === overlay) overlay.style.display = 'none'; };
 
-overlay.onclick = e => { if (e.target === overlay) overlay.style.display = 'none'; };
-
-function loadImage(file) {
+function loadImage(file){
   const r = new FileReader();
   r.onload = e => {
     photo.src = e.target.result;
+    home.style.display = 'none';
     photoWrap.style.display = 'block';
-    card.style.display = 'block';
-    cameraBtn.style.display = 'none';
-    cameraSmall.style.display = 'flex';
+    resultCard.style.display = 'block';
     overlay.style.display = 'none';
   };
   r.readAsDataURL(file);
