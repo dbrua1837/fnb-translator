@@ -1,92 +1,161 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <title>F&B 번역기 미리보기</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      background: #fafafa;
-      padding: 20px;
-      line-height: 1.6;
-    }
-    h1 {
-      font-size: 22px;
-    }
-    input {
-      width: 100%;
-      padding: 12px;
-      font-size: 16px;
-      margin-top: 10px;
-    }
-    button {
-      margin-top: 10px;
-      padding: 12px;
-      width: 100%;
-      font-size: 16px;
-    }
-    .card {
-      background: white;
-      border-radius: 12px;
-      padding: 16px;
-      margin-top: 20px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-    }
-    .flavor {
-      display: inline-block;
-      margin-right: 8px;
-      margin-top: 6px;
-      padding: 6px 10px;
-      background: #f0f0f0;
-      border-radius: 20px;
-      font-size: 14px;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>F&B Visual Translator</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+/* 중앙 카메라 버튼 */
+#cameraBtn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #111;
+  color: #fff;
+  font-size: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+}
+
+/* 사진 영역 */
+#photoContainer {
+  position: fixed;
+  inset: 0;
+  display: none;
+}
+
+#photoContainer img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  touch-action: pinch-zoom;
+}
+
+/* 우측 하단 카메라 */
+#cameraSmall {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #111;
+  color: #fff;
+  font-size: 28px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+}
+
+/* 바텀 시트 */
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  display: none;
+}
+
+#sheet {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: rgba(255,255,255,0.95);
+  border-radius: 18px 18px 0 0;
+  padding: 22px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  font-size: 18px;
+  padding: 16px 0;
+  cursor: pointer;
+}
+
+.option span {
+  font-size: 26px;
+  margin-right: 14px;
+}
+
+input[type=file] {
+  display: none;
+}
+</style>
 </head>
+
 <body>
-  <h1>🍽️ F&B 번역기 (로컬 테스트)</h1>
-  <p>메뉴 이름을 입력해보세요. (예: 시그니처 라떼)</p>
 
-  <input id="menuInput" placeholder="메뉴 이름 입력" />
-  <button onclick="translateMenu()">번역하기</button>
+<div id="cameraBtn">📷</div>
 
-  <div id="result"></div>
+<div id="photoContainer">
+  <img id="photo" />
+</div>
 
-  <script>
-    let flavors = [];
+<div id="cameraSmall">📷</div>
 
-    fetch("flavor_dictionary_v1.json")
-      .then(res => res.json())
-      .then(data => {
-        flavors = data.flavors;
-      });
+<div id="overlay">
+  <div id="sheet">
+    <label class="option">
+      <span>📷</span>카메라로 찍기
+      <input id="cameraInput" type="file" accept="image/*" capture="environment">
+    </label>
+    <label class="option">
+      <span>🖼</span>사진에서 선택
+      <input id="uploadInput" type="file" accept="image/*">
+    </label>
+  </div>
+</div>
 
-    function translateMenu() {
-      const menu = document.getElementById("menuInput").value;
-      if (!menu) return;
+<script>
+const cameraBtn = document.getElementById('cameraBtn');
+const cameraSmall = document.getElementById('cameraSmall');
+const overlay = document.getElementById('overlay');
+const photoContainer = document.getElementById('photoContainer');
+const photo = document.getElementById('photo');
+const cameraInput = document.getElementById('cameraInput');
+const uploadInput = document.getElementById('uploadInput');
 
-      const selected = flavors.sort(() => 0.5 - Math.random()).slice(0, 3);
+cameraBtn.onclick = () => overlay.style.display = 'block';
+cameraSmall.onclick = () => overlay.style.display = 'block';
 
-      const resultHTML = `
-        <div class="card">
-          <strong>한 줄 정의</strong>
-          <p>${menu}를 쉽게 즐길 수 있게 만든 메뉴</p>
+overlay.onclick = (e) => {
+  if (e.target === overlay) overlay.style.display = 'none';
+};
 
-          <strong>핵심 맛</strong><br/>
-          ${selected.map(f => `<span class="flavor">${f.icon} ${f.label}</span>`).join("")}
+function handleImage(file) {
+  const reader = new FileReader();
+  reader.onload = e => {
+    photo.src = e.target.result;
+    photoContainer.style.display = 'block';
+    cameraBtn.style.display = 'none';
+    cameraSmall.style.display = 'flex';
+    overlay.style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
 
-          <p><strong>경험 비유</strong><br/>
-          ${selected[0].examples[0]} 먹고 한 모금 마신 느낌</p>
+cameraInput.onchange = e => handleImage(e.target.files[0]);
+uploadInput.onchange = e => handleImage(e.target.files[0]);
+</script>
 
-          <p><strong>추천 대상</strong><br/>
-          메뉴 이름만 보고 감이 안 오는 사람</p>
-        </div>
-      `;
-
-      document.getElementById("result").innerHTML = resultHTML;
-    }
-  </script>
 </body>
 </html>
