@@ -11,59 +11,94 @@ html, body {
   padding: 0;
   height: 100%;
   font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-  background: #ffffff;
+  background: #fff;
   overflow: hidden;
 }
 
-/* 중앙 카메라 버튼 */
+/* 중앙 카메라 */
 #cameraBtn {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 100px;
-  height: 100px;
+  width: 96px;
+  height: 96px;
   border-radius: 50%;
   background: #111;
   color: #fff;
-  font-size: 44px;
+  font-size: 42px;
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
   box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+  cursor: pointer;
 }
 
 /* 사진 영역 */
-#photoContainer {
+#photoWrap {
   position: fixed;
   inset: 0;
   display: none;
 }
 
-#photoContainer img {
+#photoWrap img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  touch-action: pinch-zoom;
+}
+
+/* 번역 대상 표시 */
+.marker {
+  position: absolute;
+  top: 30%;
+  left: 20%;
+  padding: 6px 10px;
+  border: 1.5px solid #fff;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 14px;
+  background: rgba(0,0,0,0.35);
+}
+
+/* 하단 카드 */
+#card {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: #fff;
+  border-radius: 16px 16px 0 0;
+  padding: 16px 18px;
+  box-shadow: 0 -6px 20px rgba(0,0,0,0.15);
+  display: none;
+}
+
+#card h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+#card p {
+  margin: 0;
+  font-size: 14px;
+  color: #444;
 }
 
 /* 우측 하단 카메라 */
 #cameraSmall {
   position: fixed;
-  bottom: 20px;
-  right: 20px;
-  width: 64px;
-  height: 64px;
+  bottom: 18px;
+  right: 18px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   background: #111;
   color: #fff;
-  font-size: 28px;
+  font-size: 26px;
   display: none;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
   box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+  cursor: pointer;
 }
 
 /* 바텀 시트 */
@@ -80,25 +115,22 @@ html, body {
   width: 100%;
   background: rgba(255,255,255,0.95);
   border-radius: 18px 18px 0 0;
-  padding: 22px;
+  padding: 20px;
 }
 
 .option {
   display: flex;
   align-items: center;
   font-size: 18px;
-  padding: 16px 0;
-  cursor: pointer;
+  padding: 14px 0;
 }
 
 .option span {
   font-size: 26px;
-  margin-right: 14px;
+  margin-right: 12px;
 }
 
-input[type=file] {
-  display: none;
-}
+input[type=file] { display:none; }
 </style>
 </head>
 
@@ -106,8 +138,14 @@ input[type=file] {
 
 <div id="cameraBtn">📷</div>
 
-<div id="photoContainer">
-  <img id="photo" />
+<div id="photoWrap">
+  <img id="photo">
+  <div class="marker">Signature Latte</div>
+</div>
+
+<div id="card">
+  <h3>Signature Latte</h3>
+  <p>우유 베이스에 로스티한 에스프레소. 고소하고 부드러운 플레이버.</p>
 </div>
 
 <div id="cameraSmall">📷</div>
@@ -116,11 +154,11 @@ input[type=file] {
   <div id="sheet">
     <label class="option">
       <span>📷</span>카메라로 찍기
-      <input id="cameraInput" type="file" accept="image/*" capture="environment">
+      <input id="cam" type="file" accept="image/*" capture="environment">
     </label>
     <label class="option">
       <span>🖼</span>사진에서 선택
-      <input id="uploadInput" type="file" accept="image/*">
+      <input id="up" type="file" accept="image/*">
     </label>
   </div>
 </div>
@@ -129,32 +167,29 @@ input[type=file] {
 const cameraBtn = document.getElementById('cameraBtn');
 const cameraSmall = document.getElementById('cameraSmall');
 const overlay = document.getElementById('overlay');
-const photoContainer = document.getElementById('photoContainer');
+const photoWrap = document.getElementById('photoWrap');
 const photo = document.getElementById('photo');
-const cameraInput = document.getElementById('cameraInput');
-const uploadInput = document.getElementById('uploadInput');
+const card = document.getElementById('card');
 
-cameraBtn.onclick = () => overlay.style.display = 'block';
-cameraSmall.onclick = () => overlay.style.display = 'block';
+cameraBtn.onclick = cameraSmall.onclick = () => overlay.style.display = 'block';
 
-overlay.onclick = (e) => {
-  if (e.target === overlay) overlay.style.display = 'none';
-};
+overlay.onclick = e => { if (e.target === overlay) overlay.style.display = 'none'; };
 
-function handleImage(file) {
-  const reader = new FileReader();
-  reader.onload = e => {
+function loadImage(file) {
+  const r = new FileReader();
+  r.onload = e => {
     photo.src = e.target.result;
-    photoContainer.style.display = 'block';
+    photoWrap.style.display = 'block';
+    card.style.display = 'block';
     cameraBtn.style.display = 'none';
     cameraSmall.style.display = 'flex';
     overlay.style.display = 'none';
   };
-  reader.readAsDataURL(file);
+  r.readAsDataURL(file);
 }
 
-cameraInput.onchange = e => handleImage(e.target.files[0]);
-uploadInput.onchange = e => handleImage(e.target.files[0]);
+cam.onchange = e => loadImage(e.target.files[0]);
+up.onchange = e => loadImage(e.target.files[0]);
 </script>
 
 </body>
